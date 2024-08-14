@@ -6,9 +6,19 @@ JavaScript provides a notion of iterators and helpers to deal with them:
 
 The `Iterator` is the most interesting one for us, but it is mostly an experimental feature. This module
 doesn't try to reimplement it, but it provides a set of helpers to simplify some common tasks with
-iterators.
+iterators. Over time when various vendors implement their own iterators, we will switch to use `Iterator`.
 
 # `iterators.js`
+
+<p><details>
+<summary>Legend for tables</summary>
+
+* **API**
+  * `iterator` &mdash; an iterator object. See the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol).
+  * `callbackFn` &mdash; a function used by [Iterator.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) or the other corresponding methods.
+
+</details></p>
+
 
 The following utilities are available:
 
@@ -54,9 +64,11 @@ class Range {
       }
     });
   }
+
+  static from(from, to) { return new Range(from, to); }
 }
 
-for (const x of new Range(1, 5)) {
+for (const x of Range.from(1, 5)) {
   console.log(x); // 1, 2, 3, 4, 5
 }
 
