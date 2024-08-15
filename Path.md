@@ -27,7 +27,7 @@ Other values do not support indexing.
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `get(object, path, delimiter, defaultValue)` | value | Get value from a nested object by path. |
 | `set(object, path, value, delimiter, defaultValue)` | value | Set value in a nested object by path. |

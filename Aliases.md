@@ -8,7 +8,7 @@ See [src/aliases.js](https://github.com/uhop/meta-toolkit/blob/main/src/aliases.
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `addAlias(object, name, aliases, force)` | `object` | Add an alias to an object. |
 | `addAliases(object, dict, force)` | `object` | Add aliases to an object. |

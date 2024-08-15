@@ -22,7 +22,7 @@ iterators. Over time when various vendors implement their own iterators, we will
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `augmentIterator(iterator)` | iterator | Augment iterator with an iterable interface if it is not defined. |
 | `normalizeIterator(iterator)` | iterator | Similar to `augmentIterator()`, but can use `Iterator.from()` if it is defined. |

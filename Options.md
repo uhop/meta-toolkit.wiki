@@ -4,7 +4,7 @@ This module provides utilities that simplify working with options.
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `copyOptions(target, defaults, ...sources)` | `target` | Copy options according to some defaults. |
 

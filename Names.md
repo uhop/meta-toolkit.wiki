@@ -17,18 +17,18 @@ take an array of names and return a name in some format (defined by the utility 
 
 The following utilities are available:
 
-| Name | Argument | Return value | Description |
-|------|----------|--------------|-------------|
-| `toCamelCase()` | names | name | Converts an array of names to `camelCase`. |
-| `fromCamelCase()` | name | names | Converts a `camelCase` name to an array of names. |
-| `toPascalCase()` | names | name | Converts an array of names to `PascalCase`. |
-| `fromPascalCase()` | name | names | Converts a `PascalCase` name to an array of names. |
-| `toAllCapsSnakeCase()` | names | name | Converts an array of names to `SNAKE_CASE`. |
-| `toSnakeCase()` | names | name | Converts an array of names to `snake_case`. |
-| `fromSnakeCase()` | name | names | Converts a `snake_case` name to an array of names. |
-| `toKebabCase()` | names | name | Converts an array of names to `kebab-case`. |
-| `fromKebabCase()` | name | names | Converts a `kebab-case` name to an array of names. |
-| `capitalize()` | name | name | Capitalizes a name: makes the first letter uppercase. |
+| Function | Return value | Description |
+|------|--------------|-------------|
+| `toCamelCase(names)` | name | Converts an array of names to `camelCase`. |
+| `fromCamelCase(name)` | names | Converts a `camelCase` name to an array of names. |
+| `toPascalCase(names)` | name | Converts an array of names to `PascalCase`. |
+| `fromPascalCase(name)` | names | Converts a `PascalCase` name to an array of names. |
+| `toAllCapsSnakeCase(names)` | name | Converts an array of names to `SNAKE_CASE`. |
+| `toSnakeCase(names)` | name | Converts an array of names to `snake_case`. |
+| `fromSnakeCase(name)` | names | Converts a `snake_case` name to an array of names. |
+| `toKebabCase(names)` | name | Converts an array of names to `kebab-case`. |
+| `fromKebabCase(name)` | names | Converts a `kebab-case` name to an array of names. |
+| `capitalize(name)` | name | Capitalizes a name: makes the first letter uppercase. |
 
 ## Examples
 

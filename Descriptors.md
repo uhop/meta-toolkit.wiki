@@ -31,7 +31,7 @@ using utilities from this module.
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `makeGetter(getter, defaultDescriptor)` | descriptor | Creates a getter descriptor. |
 | `makeSetter(setter, defaultDescriptor)` | descriptor | Creates a setter descriptor. |

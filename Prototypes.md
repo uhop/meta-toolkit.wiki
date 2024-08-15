@@ -10,7 +10,7 @@ This module contains a set of utilities to work with prototypes.
 
 The following utilities are available:
 
-| Utility | Return value | Description |
+| Function | Return value | Description |
 |---------|--------------|-------------|
 | `prototypes(object)` | generator | Iterate over prototypes. |
 | `getPropertyDescriptor(object, name)` | descriptor | Get property descriptor from all prototypes. |
