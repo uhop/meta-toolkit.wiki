@@ -12,11 +12,11 @@ The following utilities are available:
 
 | Function | Return value | Description |
 |---------|--------------|-------------|
-| `prototypes(object)` | generator | Iterate over prototypes. |
+| `prototypes(object, skipSelf)` | generator | Iterate over prototypes. |
 | `getPropertyDescriptor(object, name)` | descriptor | Get property descriptor from all prototypes. |
 
 `prototypes()` is a generator that yields all prototypes of an object. It starts with the object itself,
-and stops when it reaches the default prototype or `null`.
+and stops when it reaches the default prototype or `null`. The object is skipped if `skipSelf` is truthy.
 
 `getPropertyDescriptor()` is similar to [Object.getOwnPropertyDescriptor()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor),
 but returns the descriptor of the effective property in all prototypes.
