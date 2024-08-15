@@ -19,8 +19,8 @@ using utilities from this module.
   * `descriptor` &mdash; [a property descriptor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor#description).
   * `getter` &mdash; a function with no arguments that returns a value.
   * `setter` &mdash; a function with one argument that sets a value.
-  * `defaultDescriptor` &mdash; a descriptor that is used to set default values for getters/setters.
-    Defaults to `{enumerable: true, configurable: true}`.
+  * `initDescriptor` &mdash; a descriptor that is used to set default values for getters/setters.
+    Defaults to `{enumerable: false, configurable: true}`, which is available as the `defaultDescriptor`.
   * `target` &mdash; an object that will receive the descriptor.
   * `source` &mdash; an object that contains the descriptor.
   * `force` &mdash; if truthy, the descriptor will be added even if it already exists in the target.
@@ -33,9 +33,9 @@ The following utilities are available:
 
 | Function | Return value | Description |
 |---------|--------------|-------------|
-| `makeGetter(getter, defaultDescriptor)` | descriptor | Creates a getter descriptor. |
-| `makeSetter(setter, defaultDescriptor)` | descriptor | Creates a setter descriptor. |
-| `makeAccessors(getter, setter, defaultDescriptor)` | descriptor | Creates a getter and setter descriptor. |
+| `makeGetter(getter, initDescriptor)` | descriptor | Creates a getter descriptor. |
+| `makeSetter(setter, initDescriptor)` | descriptor | Creates a setter descriptor. |
+| `makeAccessors(getter, setter, initDescriptor)` | descriptor | Creates a getter and setter descriptor. |
 | `addDescriptor(target, names, descriptor, force)` | target | Adds a descriptor to an object. |
 | `addDescriptors(target, dict, force)` | target | Adds multiple descriptors to an object. |
 | `addGetters(target, dict, force)` | target | Adds multiple getters to an object. |
@@ -56,6 +56,9 @@ with default values.
 * An array of symbols or strings.
 * An object with keys as symbols or strings denoting a name of a descriptor from the source object.
   An associated value is a value suitable as the `names` argument of `addDescriptors()`.
+
+`defaultDescriptor` is a descriptor that is used to set default values for getters/setters. It is available
+as an export from this module so it can be modified globally if needed.
 
 # Examples
 
