@@ -19,7 +19,7 @@ The list of files and their exports:
   * `addDescriptor()`, `addDescriptors()`
   * `addAccessor()`, `addGetters()`
   * `copyDescriptors()`
-* [Aliases](./Aliases) (based in Descriptors above):
+* [Aliases](./Aliases) (based on Descriptors above):
   * `addAlias()`, `addAliases()`
 * [Iterators](./Iterators):
   * `augmentIterator()`, `normalizeIterator()`
