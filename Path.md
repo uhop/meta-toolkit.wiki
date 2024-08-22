@@ -29,10 +29,10 @@ The following utilities are available:
 
 | Function | Return value | Description |
 |---------|--------------|-------------|
-| `get(object, path, delimiter, defaultValue)` | value | Get value from a nested object by path. |
-| `set(object, path, value, delimiter, defaultValue)` | value | Set value in a nested object by path. |
-| `forceSet(object, path, value, delimiter)` | value | Set value in a nested object by path creating/replacing missing or incorrect objects. |
-| `remove(object, path, delimiter, defaultValue)` | value | Remove value from a nested object by path and return the removed value. |
+| `get(object, path, {delimiter, defaultValue})` | value | Get value from a nested object by path. |
+| `set(object, path, value, {delimiter, defaultValue})` | value | Set value in a nested object by path. |
+| `forceSet(object, path, value, {delimiter})` | value | Set value in a nested object by path creating/replacing missing or incorrect objects. |
+| `remove(object, path, {delimiter, defaultValue})` | value | Remove value from a nested object by path and return the removed value. |
 
 In case of failure to reach a value, `defaultValue` is returned. Otherwise, `get()` returns
 the requested value, `set()` returns the set value, and `remove()` returns the removed value.
@@ -55,9 +55,9 @@ get(object, 'a.b.c'); // 1
 get(object, 'a.b');   // {c: 1}
 get(object, 'a.d');   // undefined
 
-get(object, 'a.d', '.', NaN);   // NaN
-get(object, 'a/b/c', '/');      // 1
-get(object, ['a', 'b', 'c']);   // 1
+get(object, 'a.d', {delimiter: '.', defaultValue: NaN}); // NaN
+get(object, 'a/b/c', {delimiter: '/'});                  // 1
+get(object, ['a', 'b', 'c']);                            // 1
 
 set(object, 'a.b.c', 2);
 set(object, 'a.b.d', 3);
