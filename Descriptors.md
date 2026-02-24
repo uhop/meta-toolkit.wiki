@@ -31,16 +31,16 @@ using utilities from this module.
 
 The following utilities are available:
 
-| Function                                          | Return value | Description                                             |
-| ------------------------------------------------- | ------------ | ------------------------------------------------------- |
-| `makeGetter(getter, initDescriptor)`              | descriptor   | Creates a getter descriptor.                            |
-| `makeSetter(setter, initDescriptor)`              | descriptor   | Creates a setter descriptor.                            |
-| `makeAccessors(getter, setter, initDescriptor)`   | descriptor   | Creates a getter and setter descriptor.                 |
-| `addDescriptor(target, names, descriptor, force)` | target       | Adds a descriptor to an object.                         |
-| `addDescriptors(target, dict, force)`             | target       | Adds multiple descriptors to an object.                 |
-| `addAccessor(target, names, getter, setter, force)` | target     | Adds an accessor (getter and setter) to an object.      |
-| `addGetters(target, dict, force)`                 | target       | Adds multiple getters to an object.                     |
-| `copyDescriptors(target, source, names, force)`   | target       | Copies multiple descriptors from one object to another. |
+| Function                                            | Return value | Description                                             |
+| --------------------------------------------------- | ------------ | ------------------------------------------------------- |
+| `makeGetter(getter, initDescriptor)`                | descriptor   | Creates a getter descriptor.                            |
+| `makeSetter(setter, initDescriptor)`                | descriptor   | Creates a setter descriptor.                            |
+| `makeAccessors(getter, setter, initDescriptor)`     | descriptor   | Creates a getter and setter descriptor.                 |
+| `addDescriptor(target, names, descriptor, force)`   | target       | Adds a descriptor to an object.                         |
+| `addDescriptors(target, dict, force)`               | target       | Adds multiple descriptors to an object.                 |
+| `addAccessor(target, names, getter, setter, force)` | target       | Adds an accessor (getter and setter) to an object.      |
+| `addGetters(target, dict, force)`                   | target       | Adds multiple getters to an object.                     |
+| `copyDescriptors(target, source, names, force)`     | target       | Copies multiple descriptors from one object to another. |
 
 `addDescriptors()` uses descriptor objects organized as a dictionary. Its keys can be symbols or strings.
 Strings are treated as comma-separated lists of names.
