@@ -28,7 +28,7 @@ The following utilities are available:
 | `fromSnakeCase(name)`       | names        | Converts a `snake_case` name to an array of names.    |
 | `toKebabCase(names)`        | name         | Converts an array of names to `kebab-case`.           |
 | `fromKebabCase(name)`       | names        | Converts a `kebab-case` name to an array of names.    |
-| `capitalize(name)`          | name         | Capitalizes a name: makes the first letter uppercase. |
+| `capitalize(name)`          | name         | Capitalizes a name: uppercases the first letter, lowercases the rest. |
 
 ## Examples
 
@@ -42,7 +42,7 @@ class Color {
 }
 
 for (const [name, value] of Object.entries(defaultColors)) {
-  Color.prototype['set' + toPascalCase(fromSnakeCase(name)] = function () {
+  Color.prototype['set' + toPascalCase(fromSnakeCase(name))] = function () {
     this.hex = value;
     return this;
   };

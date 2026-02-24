@@ -35,7 +35,7 @@ When designing a comparator, it is important to understand the following:
     if (!root) return null;
     const result = compare(value, root.value);
     if (result < 0) return search1(root.left, value, compare);
-    if (result < 0) return search1(root.right, value, compare);
+    if (result > 0) return search1(root.right, value, compare);
     return root;
   };
 

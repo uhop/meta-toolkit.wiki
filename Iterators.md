@@ -33,11 +33,11 @@ and the iterator protocol to connect to all JavaScript iteration mechanisms.
 
 The [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol) defines a set of methods that can be used to iterate over
 a collection of elements. The [iterable protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterable_protocol) defines a special method `Symbol.iterator` that
-returns an iterator. [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) and other JavaScript facilities expects iterables. The way to make an iterable
-out of an iterator is to define `Symbol.iterator` on the iterator returning `this`. That what
+returns an iterator. [for...of](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...of) and other JavaScript facilities expect iterables. The way to make an iterable
+out of an iterator is to define `Symbol.iterator` on the iterator returning `this`. That is what
 `augmentIterator()` does.
 
-`normalizeIterator()` try to use [Iterator.from()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/from) if is available and resorts to `augmentIterator()`.
+`normalizeIterator()` tries to use [Iterator.from()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/from) if it is available and falls back to `augmentIterator()`.
 
 In most cases, `augmentIterator()` and `normalizeIterator()` are used by library implementors.
 In the future, we can rely solely on `Iterator.from()`, but for now `normalizeIterator()` can be used
@@ -49,7 +49,7 @@ instead.
 # Examples
 
 ```js
-import {normalizeIterator, filterIterator, mapIterator} from './iterators.js';
+import {normalizeIterator, filterIterator, mapIterator} from 'meta-toolkit/iterators.js';
 
 class Range {
   constructor(from, to) {
@@ -73,7 +73,7 @@ class Range {
 }
 
 for (const x of Range.from(1, 5)) {
-  console.log(x); // 1, 2, 3, 4, 5
+  console.log(x); // 1, 2, 3, 4
 }
 
 const range = new Range(1, 5),
@@ -81,7 +81,7 @@ const range = new Range(1, 5),
   squared = mapIterator(odds, x => x * x);
 
 for (const x of squared) {
-  console.log(x); // 1, 9, 25
+  console.log(x); // 1, 9
 }
 ```
 

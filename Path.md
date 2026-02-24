@@ -34,11 +34,11 @@ The following utilities are available:
 | `remove(object, path, {delimiter, defaultValue})`     | value        | Remove value from a nested object by path and return the removed value.               |
 
 In case of failure to reach a value, `defaultValue` is returned. Otherwise, `get()` returns
-the requested value, `set()` returns the set value, and `remove()` returns the removed value.
+the requested value, `set()` returns the previous value at the path, and `remove()` returns the removed value.
 
 `forceSet()` is similar to `set()` but it creates missing or incorrect objects. If the root `object`
 is not suitable to create sub-objects, `forceSet()` throws an error. It will throw in the case of
-an empty `path`. It will always return the set value. When replacing objects, `forceSet()`
+an empty `path`. It returns the previous value at the path. When replacing objects, `forceSet()`
 will overwrite existing properties. It uses `{}` as missing objects.
 
 # Examples

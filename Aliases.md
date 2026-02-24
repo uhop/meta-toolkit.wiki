@@ -1,5 +1,5 @@
 This module is based on [descriptors.js](./Descriptors) and provides helpers to create
-aliases withing an object. It is done by copying descriptors.
+aliases within an object. It is done by copying descriptors.
 
 # `aliases.js`
 
