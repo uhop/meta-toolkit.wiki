@@ -4,15 +4,15 @@ This module provides utilities that simplify working with options.
 
 The following utilities are available:
 
-| Function | Return value | Description |
-|---------|--------------|-------------|
-| `copyOptions(target, defaults, ...sources)` | `target` | Copy options according to some defaults. |
+| Function                                    | Return value | Description                              |
+| ------------------------------------------- | ------------ | ---------------------------------------- |
+| `copyOptions(target, defaults, ...sources)` | `target`     | Copy options according to some defaults. |
 
 `copyOptions()` has the following arguments:
 
-* `target` &mdash; an object to copy options to.
-* `defaults` &mdash; an object with default options.
-* `sources` &mdash; an array of options to copy to `target`.
+- `target` &mdash; an object to copy options to.
+- `defaults` &mdash; an object with default options.
+- `sources` &mdash; an array of options to copy to `target`.
 
 `defaults` is an object that defines named options with default values. If a value is not `undefined`,
 it is copied to `target`.
@@ -41,8 +41,12 @@ class Foo {
   constructor(options) {
     copyOptions(this, defaults, options);
   }
-  baz() { return 42; }
-  quux() { return this.foo; }
+  baz() {
+    return 42;
+  }
+  quux() {
+    return this.foo;
+  }
 }
 
 const a = new Foo();
@@ -63,6 +67,7 @@ console.log(e.foo, e.bar, e.baz()); // bar, {a: 1}, 42
 const f = new Foo(e.foo === 'abc' && {foo: 'xyz'}); // non-objects are ignored
 console.log(f.foo, f.bar, f.baz()); // bar, {a: 1}, 42
 ```
+
 # Exports
 
 All functions are exported by their names. There is no default export.

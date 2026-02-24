@@ -1,8 +1,8 @@
 JavaScript uses a prototypal inheritance model to support OOP. Surprisingly,
 the set of tools to work with prototypes is relatively small:
 
-* [Object.getPrototypeOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf)
-* [Object.setPrototypeOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
+- [Object.getPrototypeOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getPrototypeOf)
+- [Object.setPrototypeOf()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
 
 This module contains a set of utilities to work with prototypes.
 
@@ -10,10 +10,10 @@ This module contains a set of utilities to work with prototypes.
 
 The following utilities are available:
 
-| Function | Return value | Description |
-|---------|--------------|-------------|
-| `prototypes(object, skipSelf)` | generator | Iterate over prototypes. |
-| `getPropertyDescriptor(object, name)` | descriptor | Get property descriptor from all prototypes. |
+| Function                              | Return value | Description                                  |
+| ------------------------------------- | ------------ | -------------------------------------------- |
+| `prototypes(object, skipSelf)`        | generator    | Iterate over prototypes.                     |
+| `getPropertyDescriptor(object, name)` | descriptor   | Get property descriptor from all prototypes. |
 
 `prototypes()` is a generator that yields all prototypes of an object. It starts with the object itself,
 and stops when it reaches the default prototype or `null`. The object is skipped if `skipSelf` is truthy.
@@ -27,11 +27,15 @@ but returns the descriptor of the effective property in all prototypes.
 import {prototypes, getPropertyDescriptor} from 'meta-toolkit/prototypes.js';
 
 class Foo {
-  foo() { return 'foo'; }
+  foo() {
+    return 'foo';
+  }
 }
 
 class Bar extends Foo {
-  bar() { return 'bar'; }
+  bar() {
+    return 'bar';
+  }
 }
 
 const x = new Bar();

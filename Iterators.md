@@ -1,8 +1,8 @@
 JavaScript provides a notion of iterators and helpers to deal with them:
 
-* [Iterators and generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators)
-* [Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
-* [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator)
+- [Iterators and generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_generators)
+- [Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
+- [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator)
 
 The `Iterator` is the most interesting one for us, but it is mostly an experimental feature. This module
 doesn't try to reimplement it, but it provides a set of helpers to simplify some common tasks with
@@ -13,21 +13,20 @@ iterators. Over time when various vendors implement their own iterators, we will
 <p><details>
 <summary>Legend for tables</summary>
 
-* **API**
-  * `iterator` &mdash; an iterator object. See the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol).
-  * `callbackFn` &mdash; a function used by [Iterator.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) or the other corresponding methods.
+- **API**
+  - `iterator` &mdash; an iterator object. See the [iterator protocol](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols#the_iterator_protocol).
+  - `callbackFn` &mdash; a function used by [Iterator.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) or the other corresponding methods.
 
 </details></p>
 
-
 The following utilities are available:
 
-| Function | Return value | Description |
-|---------|--------------|-------------|
-| `augmentIterator(iterator)` | iterator | Augment iterator with an iterable interface if it is not defined. |
-| `normalizeIterator(iterator)` | iterator | Similar to `augmentIterator()`, but can use `Iterator.from()` if it is defined. |
-| `mapIterator(iterator, callbackFn)` | iterator | Creates an iterator that calls the callback function for each element and returns the result as a value. |
-| `filterIterator(iterator, callbackFn)` | iterator | Creates an iterator that calls the callback function for each element and returns its value if the callback function returns truthy. |
+| Function                               | Return value | Description                                                                                                                          |
+| -------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `augmentIterator(iterator)`            | iterator     | Augment iterator with an iterable interface if it is not defined.                                                                    |
+| `normalizeIterator(iterator)`          | iterator     | Similar to `augmentIterator()`, but can use `Iterator.from()` if it is defined.                                                      |
+| `mapIterator(iterator, callbackFn)`    | iterator     | Creates an iterator that calls the callback function for each element and returns the result as a value.                             |
+| `filterIterator(iterator, callbackFn)` | iterator     | Creates an iterator that calls the callback function for each element and returns its value if the callback function returns truthy. |
 
 `augmentIterator()` and `normalizeIterator()` are here to bridge the gap between the iterable protocol
 and the iterator protocol to connect to all JavaScript iteration mechanisms.
@@ -53,7 +52,10 @@ instead.
 import {normalizeIterator, filterIterator, mapIterator} from './iterators.js';
 
 class Range {
-  constructor(from, to) { this.from = from; this.to = to; }
+  constructor(from, to) {
+    this.from = from;
+    this.to = to;
+  }
 
   [Symbol.iterator]() {
     let index = this.from;
@@ -65,7 +67,9 @@ class Range {
     });
   }
 
-  static from(from, to) { return new Range(from, to); }
+  static from(from, to) {
+    return new Range(from, to);
+  }
 }
 
 for (const x of Range.from(1, 5)) {
