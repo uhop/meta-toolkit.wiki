@@ -56,7 +56,7 @@ with default values.
 - A symbol.
 - An array of symbols or strings.
 - An object with keys as symbols or strings denoting a name of a descriptor from the source object.
-  An associated value is a value suitable as the `names` argument of `addDescriptors()`.
+  An associated value is a value suitable as the `names` argument of `addDescriptor()`.
 
 `defaultDescriptor` is a descriptor that is used to set default values for getters/setters. It is available
 as an export from this module so it can be modified globally if needed.

@@ -29,7 +29,7 @@ the special `dict` argument. It is used as the `names` argument of `copyDescript
 [descriptors.js](./Descriptors). In this case, only the last form (a dictionary) makes sense:
 
 - An object with keys as symbols or strings denoting a name of a descriptor from the object.
-  An associated value is a value suitable as the `names` argument of `addDescriptors()`.
+  An associated value is a value suitable as the `names` argument of `addDescriptor()`.
 
 # Examples
 
