@@ -88,6 +88,14 @@ remove(object, 'b.c'); // object = {a: {}, b: {}}
 remove(object, 'a'); // object = {b: {}}
 ```
 
+# Path safety
+
+`get()`, `set()`, `forceSet()`, and `remove()` walk user-supplied keys without sanitizing magic
+property names (`__proto__`, `constructor`, `prototype`). If your application passes
+externally-sourced paths (e.g., from HTTP requests, configuration files, or other untrusted input)
+directly to these functions, validate them at the application boundary first &mdash; the library
+does not. The trust boundary is the caller; library users are responsible for input sanitization.
+
 # Exports
 
 All functions are exported by their names. There is no default export.

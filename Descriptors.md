@@ -31,23 +31,33 @@ using utilities from this module.
 
 The following utilities are available:
 
-| Function                                            | Return value | Description                                             |
-| --------------------------------------------------- | ------------ | ------------------------------------------------------- |
-| `makeGetter(getter, initDescriptor)`                | descriptor   | Creates a getter descriptor.                            |
-| `makeSetter(setter, initDescriptor)`                | descriptor   | Creates a setter descriptor.                            |
-| `makeAccessors(getter, setter, initDescriptor)`     | descriptor   | Creates a getter and setter descriptor.                 |
-| `addDescriptor(target, names, descriptor, force)`   | target       | Adds a descriptor to an object.                         |
-| `addDescriptors(target, dict, force)`               | target       | Adds multiple descriptors to an object.                 |
-| `addAccessor(target, names, getter, setter, force)` | target       | Adds an accessor (getter and setter) to an object.      |
-| `addGetters(target, dict, force)`                   | target       | Adds multiple getters to an object.                     |
-| `copyDescriptors(target, source, names, force)`     | target       | Copies multiple descriptors from one object to another. |
+| Function                                            | Return value      | Description                                             |
+| --------------------------------------------------- | ----------------- | ------------------------------------------------------- |
+| `makeGetter(getter, initDescriptor)`                | descriptor        | Creates a getter descriptor.                            |
+| `makeSetter(setter, initDescriptor)`                | descriptor        | Creates a setter descriptor.                            |
+| `makeAccessors(getter, setter, initDescriptor)`     | descriptor        | Creates a getter and setter descriptor.                 |
+| `addDescriptor(target, names, descriptor, force)`   | target            | Adds a descriptor to an object.                         |
+| `addDescriptors(target, dict, force)`               | target            | Adds multiple descriptors to an object.                 |
+| `addAccessor(target, names, getter, setter, force)` | target            | Adds an accessor (getter and setter) to an object.      |
+| `addGetter(target, names, getter, force)`           | target            | Adds a getter to an object.                             |
+| `addGetters(target, dict, force)`                   | target            | Adds multiple getters to an object.                     |
+| `addProtoGetter(Class, names, getter, force)`       | `Class.prototype` | Adds a getter on a class's prototype.                   |
+| `addProtoGetters(Class, dict, force)`               | `Class.prototype` | Adds multiple getters on a class's prototype.           |
+| `copyDescriptors(target, source, names, force)`     | target            | Copies multiple descriptors from one object to another. |
 
 `addDescriptors()` uses descriptor objects organized as a dictionary. Its keys can be symbols or strings.
 Strings are treated as comma-separated lists of names.
 
+`addGetter()` is the singular counterpart of `addGetters()` &mdash; it adds a single getter under
+one or more names (the `names` argument accepts the same forms as `addDescriptor()`).
+
 `addGetters()` are similar to `addDescriptors()`, but instead of adding descriptors, descriptors are
 generated from functions. Internally, descriptors are created from those functions using `makeGetter()`
 with default values.
+
+`addProtoGetter()` and `addProtoGetters()` are class-prototype-aware sugar &mdash;
+`addProtoGetter(Foo, 'name', fn)` is equivalent to `addGetter(Foo.prototype, 'name', fn)`. Use these
+when targeting a class's prototype directly.
 
 `copyDescriptors()` copies descriptors from one object to another (it can be the same object).
 `names` can be one of the following:
