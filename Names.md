@@ -28,7 +28,15 @@ The following utilities are available:
 | `fromSnakeCase(name)`       | names        | Converts a `snake_case` name to an array of names.                    |
 | `toKebabCase(names)`        | name         | Converts an array of names to `kebab-case`.                           |
 | `fromKebabCase(name)`       | names        | Converts a `kebab-case` name to an array of names.                    |
+| `toWords(names)`            | name         | Converts an array of names to lowercase space-separated words.        |
+| `toTitleCase(names)`        | name         | Converts an array of names to space-separated capitalized words.      |
+| `fromWords(name)`           | names        | Converts a whitespace-separated name to an array of names.            |
 | `capitalize(name)`          | name         | Capitalizes a name: uppercases the first letter, lowercases the rest. |
+
+A note on acronyms: `fromCamelCase()` and `fromPascalCase()` split before every capital letter,
+so runs of capitals split into single letters (`'HTMLElement'` &rarr; `['H', 'T', 'M', 'L', 'Element']`),
+and the `to*` functions normalize case, so acronyms do not survive a round trip
+(`toCamelCase(['foo', 'HTML'])` &rarr; `'fooHtml'`).
 
 ## Examples
 

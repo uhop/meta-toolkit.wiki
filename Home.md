@@ -25,12 +25,15 @@ The list of modules and their exports:
   - `toPascalCase()`, `fromPascalCase()`
   - `toSnakeCase()`, `fromSnakeCase()`, `toAllCapsSnakeCase()`
   - `toKebabCase()`, `fromKebabCase()`
+  - `toWords()`, `toTitleCase()`, `fromWords()`
   - `capitalize()`
 - [Descriptors](./Descriptors) &mdash; property descriptor factories and installers:
   - `makeGetter()`, `makeSetter()`, `makeAccessors()`
   - `addDescriptor()`, `addDescriptors()`
-  - `addAccessor()`, `addGetter()`, `addGetters()`
-  - `addProtoGetter()`, `addProtoGetters()`
+  - `addAccessor()`, `addAccessors()`
+  - `addGetter()`, `addGetters()`, `addSetter()`, `addSetters()`
+  - `addProtoDescriptor()`, `addProtoDescriptors()`, `addProtoAccessor()`, `addProtoAccessors()`
+  - `addProtoGetter()`, `addProtoGetters()`, `addProtoSetter()`, `addProtoSetters()`
   - `copyDescriptors()`, `defaultDescriptor`
 - [Aliases](./Aliases) (based on Descriptors above):
   - `addAlias()`, `addAliases()`
@@ -42,12 +45,13 @@ The list of modules and their exports:
   - `prototypes()`
   - `getPropertyDescriptor()`
 - [Path](./Path):
-  - `get()`, `set()`, `remove()`
+  - `get()`, `has()`, `set()`, `remove()`
   - `forceSet()`
 - [Options](./Options):
   - `copyOptions()`
 - [Comparators](./Comparators):
-  - `compareFromLess()`, `lessFromCompare()`, `equalFromLess()`
+  - `compareFromLess()`, `lessFromCompare()`
+  - `equalFromLess()`, `equalFromCompare()`
   - `reverseCompare()`, `reverseLess()`
 
 # Reference

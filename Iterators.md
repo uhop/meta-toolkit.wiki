@@ -4,9 +4,12 @@ JavaScript provides a notion of iterators and helpers to deal with them:
 - [Iteration protocols](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Iteration_protocols)
 - [Iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator)
 
-The `Iterator` is the most interesting one for us, but it is mostly an experimental feature. This module
-doesn't try to reimplement it, but it provides a set of helpers to simplify some common tasks with
-iterators. Over time when various vendors implement their own iterators, we will switch to use `Iterator`.
+Modern runtimes (Node 22+, current Bun, Deno, and browsers) ship native iterator helpers
+(`Iterator.from()`, `.map()`, `.filter()`, `.take()`, `.drop()`, `.flatMap()`, &hellip;).
+This module doesn't reimplement them: it bridges the iterator/iterable protocols and delegates
+to the native helpers when they are available. On runtimes with `Iterator.from()`,
+`normalizeIterator()` is the gateway to the whole native helper family:
+`normalizeIterator(it).take(3)`.
 
 # `iterators.js`
 
@@ -21,12 +24,18 @@ iterators. Over time when various vendors implement their own iterators, we will
 
 The following utilities are available:
 
-| Function                               | Return value | Description                                                                                                                          |
-| -------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `augmentIterator(iterator)`            | iterator     | Augment iterator with an iterable interface if it is not defined.                                                                    |
-| `normalizeIterator(iterator)`          | iterator     | Similar to `augmentIterator()`, but can use `Iterator.from()` if it is defined.                                                      |
-| `mapIterator(iterator, callbackFn)`    | iterator     | Creates an iterator that calls the callback function for each element and returns the result as a value.                             |
-| `filterIterator(iterator, callbackFn)` | iterator     | Creates an iterator that calls the callback function for each element and returns its value if the callback function returns truthy. |
+| Function                               | Return value | Description                                                                                                  |
+| -------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------ |
+| `augmentIterator(iterator)`            | iterator     | Augment iterator with an iterable interface if it is not defined.                                            |
+| `normalizeIterator(iterator)`          | iterator     | Similar to `augmentIterator()`, but can use `Iterator.from()` if it is defined.                              |
+| `mapIterator(iterable, callbackFn)`    | iterator     | Creates a lazy iterator that calls the callback function for each element and returns the result as a value. |
+| `filterIterator(iterable, callbackFn)` | iterator     | Creates a lazy iterator that emits the values for which the callback function returns truthy.                |
+
+`mapIterator()` and `filterIterator()` accept an iterable or a bare iterator and always return
+a **lazy, single-use** iterable iterator &mdash; even for arrays (they never build an eager array).
+`return()` is forwarded to the source, so an early exit (e.g. `break` in `for...of`) closes
+the source iterator and runs its cleanup (`finally` blocks in generators). On modern runtimes
+they delegate to the native `Iterator.prototype.map()`/`.filter()`.
 
 `augmentIterator()` and `normalizeIterator()` are here to bridge the gap between the iterable protocol
 and the iterator protocol to connect to all JavaScript iteration mechanisms.
@@ -40,11 +49,12 @@ out of an iterator is to define `Symbol.iterator` on the iterator returning `thi
 `normalizeIterator()` tries to use [Iterator.from()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/from) if it is available and falls back to `augmentIterator()`.
 
 In most cases, `augmentIterator()` and `normalizeIterator()` are used by library implementors.
-In the future, we can rely solely on `Iterator.from()`, but for now `normalizeIterator()` can be used
-instead.
-
-`mapIterator()` and `filterIterator()` are helpers modelled on
+On runtimes without native helpers, `normalizeIterator()` degrades to `augmentIterator()`
+(no helper methods) &mdash; `mapIterator()` and `filterIterator()` remain the portable
+transformation helpers, modelled on
 [Iterator.prototype.map()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/map) and [Iterator.prototype.filter()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Iterator/filter) respectively.
+This module deliberately wraps no further helpers &mdash; reach for the native family through
+`normalizeIterator()` when you need `take`/`drop`/`flatMap`/&hellip;.
 
 # Examples
 

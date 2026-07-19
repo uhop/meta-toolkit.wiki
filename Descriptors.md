@@ -31,33 +31,45 @@ using utilities from this module.
 
 The following utilities are available:
 
-| Function                                            | Return value      | Description                                             |
-| --------------------------------------------------- | ----------------- | ------------------------------------------------------- |
-| `makeGetter(getter, initDescriptor)`                | descriptor        | Creates a getter descriptor.                            |
-| `makeSetter(setter, initDescriptor)`                | descriptor        | Creates a setter descriptor.                            |
-| `makeAccessors(getter, setter, initDescriptor)`     | descriptor        | Creates a getter and setter descriptor.                 |
-| `addDescriptor(target, names, descriptor, force)`   | target            | Adds a descriptor to an object.                         |
-| `addDescriptors(target, dict, force)`               | target            | Adds multiple descriptors to an object.                 |
-| `addAccessor(target, names, getter, setter, force)` | target            | Adds an accessor (getter and setter) to an object.      |
-| `addGetter(target, names, getter, force)`           | target            | Adds a getter to an object.                             |
-| `addGetters(target, dict, force)`                   | target            | Adds multiple getters to an object.                     |
-| `addProtoGetter(Class, names, getter, force)`       | `Class.prototype` | Adds a getter on a class's prototype.                   |
-| `addProtoGetters(Class, dict, force)`               | `Class.prototype` | Adds multiple getters on a class's prototype.           |
-| `copyDescriptors(target, source, names, force)`     | target            | Copies multiple descriptors from one object to another. |
+| Function                                                | Return value      | Description                                             |
+| ------------------------------------------------------- | ----------------- | ------------------------------------------------------- |
+| `makeGetter(getter, initDescriptor)`                    | descriptor        | Creates a getter descriptor.                            |
+| `makeSetter(setter, initDescriptor)`                    | descriptor        | Creates a setter descriptor.                            |
+| `makeAccessors(getter, setter, initDescriptor)`         | descriptor        | Creates a getter and setter descriptor.                 |
+| `addDescriptor(target, names, descriptor, force)`       | target            | Adds a descriptor to an object.                         |
+| `addDescriptors(target, dict, force)`                   | target            | Adds multiple descriptors to an object.                 |
+| `addAccessor(target, names, getter, setter, force)`     | target            | Adds an accessor (getter and setter) to an object.      |
+| `addAccessors(target, dict, force)`                     | target            | Adds multiple accessors to an object.                   |
+| `addGetter(target, names, getter, force)`               | target            | Adds a getter to an object.                             |
+| `addGetters(target, dict, force)`                       | target            | Adds multiple getters to an object.                     |
+| `addSetter(target, names, setter, force)`               | target            | Adds a setter to an object.                             |
+| `addSetters(target, dict, force)`                       | target            | Adds multiple setters to an object.                     |
+| `addProtoDescriptor(Class, names, descriptor, force)`   | `Class.prototype` | Adds a descriptor on a class's prototype.               |
+| `addProtoDescriptors(Class, dict, force)`               | `Class.prototype` | Adds multiple descriptors on a class's prototype.       |
+| `addProtoAccessor(Class, names, getter, setter, force)` | `Class.prototype` | Adds an accessor on a class's prototype.                |
+| `addProtoAccessors(Class, dict, force)`                 | `Class.prototype` | Adds multiple accessors on a class's prototype.         |
+| `addProtoGetter(Class, names, getter, force)`           | `Class.prototype` | Adds a getter on a class's prototype.                   |
+| `addProtoGetters(Class, dict, force)`                   | `Class.prototype` | Adds multiple getters on a class's prototype.           |
+| `addProtoSetter(Class, names, setter, force)`           | `Class.prototype` | Adds a setter on a class's prototype.                   |
+| `addProtoSetters(Class, dict, force)`                   | `Class.prototype` | Adds multiple setters on a class's prototype.           |
+| `copyDescriptors(target, source, names, force)`         | target            | Copies multiple descriptors from one object to another. |
 
 `addDescriptors()` uses descriptor objects organized as a dictionary. Its keys can be symbols or strings.
 Strings are treated as comma-separated lists of names.
 
-`addGetter()` is the singular counterpart of `addGetters()` &mdash; it adds a single getter under
-one or more names (the `names` argument accepts the same forms as `addDescriptor()`).
+`addGetter()` and `addSetter()` are the singular counterparts of `addGetters()` and `addSetters()`
+&mdash; they add a single getter/setter under one or more names (the `names` argument accepts
+the same forms as `addDescriptor()`).
 
-`addGetters()` are similar to `addDescriptors()`, but instead of adding descriptors, descriptors are
-generated from functions. Internally, descriptors are created from those functions using `makeGetter()`
-with default values.
+`addGetters()` and `addSetters()` are similar to `addDescriptors()`, but instead of adding
+descriptors, descriptors are generated from functions using `makeGetter()`/`makeSetter()` with
+default values. `addAccessors()` follows the same pattern with `{get, set}` pairs as dictionary
+values (either member can be omitted), built with `makeAccessors()`.
 
-`addProtoGetter()` and `addProtoGetters()` are class-prototype-aware sugar &mdash;
-`addProtoGetter(Foo, 'name', fn)` is equivalent to `addGetter(Foo.prototype, 'name', fn)`. Use these
-when targeting a class's prototype directly.
+The `addProto*` functions are class-prototype-aware sugar for every installer above &mdash;
+`addProtoGetter(Foo, 'name', fn)` is equivalent to `addGetter(Foo.prototype, 'name', fn)`,
+and likewise for descriptors, accessors, and setters. Use these when targeting a class's
+prototype directly.
 
 `copyDescriptors()` copies descriptors from one object to another (it can be the same object).
 `names` can be one of the following:

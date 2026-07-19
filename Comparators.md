@@ -73,13 +73,14 @@ When designing a comparator, it is important to understand the following:
 
 The following utilities are available:
 
-| Function                     | Return value | Description                                             |
-| ---------------------------- | ------------ | ------------------------------------------------------- |
-| `compareFromLess(lessFn)`    | `compareFn`  | Creates a compare function from a less function.        |
-| `lessFromCompare(compareFn)` | `lessFn`     | Creates a less function from a compare function.        |
-| `equalFromLess(lessFn)`      | `equalFn`    | Creates an equal function from a less function.         |
-| `reverseCompare(compareFn)`  | `compareFn`  | Creates a compare function that reverses its arguments. |
-| `reverseLess(lessFn)`        | `lessFn`     | Creates a less function that reverses its arguments.    |
+| Function                      | Return value | Description                                             |
+| ----------------------------- | ------------ | ------------------------------------------------------- |
+| `compareFromLess(lessFn)`     | `compareFn`  | Creates a compare function from a less function.        |
+| `lessFromCompare(compareFn)`  | `lessFn`     | Creates a less function from a compare function.        |
+| `equalFromLess(lessFn)`       | `equalFn`    | Creates an equal function from a less function.         |
+| `equalFromCompare(compareFn)` | `equalFn`    | Creates an equal function from a compare function.      |
+| `reverseCompare(compareFn)`   | `compareFn`  | Creates a compare function that reverses its arguments. |
+| `reverseLess(lessFn)`         | `lessFn`     | Creates a less function that reverses its arguments.    |
 
 `reverseCompare()` and `reverseLess()` reverse the arguments:
 
