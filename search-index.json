@@ -1,0 +1,322 @@
+{
+  "v": 1,
+  "site": {
+    "name": "meta-toolkit wiki",
+    "urlTemplate": "https://github.com/uhop/meta-toolkit/wiki/{page}",
+    "fragments": true
+  },
+  "docs": [
+    {
+      "id": 0,
+      "page": "Aliases",
+      "title": "aliases.js",
+      "heading": "aliases.js",
+      "anchor": "",
+      "text": "This module is based on descriptors.js and provides helpers to create aliases within an object. It is done by copying descriptors."
+    },
+    {
+      "id": 1,
+      "page": "Aliases",
+      "title": "aliases.js",
+      "heading": "aliases.js",
+      "anchor": "aliasesjs",
+      "text": "This micro-module is formulated in terms of descriptors.js utilities. See src/aliases.js for details. The following utilities are available: Function Return value Description -------------------------------------------- ----------------- ------------------------------------ addAlias(object, name, aliases, force) object Add an alias to an object. addAliases(object, dict, force) object Add aliases to an object. addProtoAlias(Class, name, aliases, force) Class.prototype Add an alias on a class's prototype. addProtoAliases(Class, dict, force) Class.prototype Add aliases on a class's prototype. addAlias() takes the following arguments: object — The object to add the alias to. name — The name of the property to alias. It can be a string or a symbol. aliases — The alias(es) to add. It is used as the names argument of addDescriptor() of descriptors.js. If it is a string it is treated as a comma-separated list of names. It can be a symbol. It can be an array of symbols or strings. force — If truthy, then the alias will be added even if it is already there. addAliases() differs from addDescriptors() in that it adds multiple aliases to an object using the special dict argument. It is used as the names argument of copyDescriptors() of descriptors.js. In this case, only the last form (a dictionary) makes sense: An object with keys as symbols or strings denoting a name of a descriptor from the object. An associated value is a value suitable as the names argument of addDescriptor(). addProtoAlias() and addProtoAliases() are class-prototype-aware sugar — addProtoAlias(Foo, 'method', 'mtd') is equivalent to addAlias(Foo.prototype, 'method', 'mtd'). Use these when targeting a class's prototype directly so the call site reads Foo instead of Foo.prototype. Both delegate to their non-proto counterparts and return the prototype object."
+    },
+    {
+      "id": 2,
+      "page": "Aliases",
+      "title": "aliases.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {addAlias, addAliases} from 'meta-toolkit/aliases.js'; class Foo { constructor() { this.value = 0; } get double() { return this.value 2; } line(a, b) { return a this.value + b; } } addAliases(Foo.prototype, { double: 'x2, duplicate', line: 'linear' }); const f = new Foo(); console.log(f.double); // 0 console.log(f.line(1, 2)); // 2 console.log(f.duplicate); // 0 console.log(f.linear(1, 2)); // 2 console.log(f.x2); // 0 The same with addProtoAliases() (no .prototype at the call site): import {addProtoAliases} from 'meta-toolkit/aliases.js'; class Bar { greet() { return 'hi'; } size() { return 0; } } addProtoAliases(Bar, { greet: 'hello, sayHi', size: 'length, count' }); const b = new Bar(); b.hello(); // 'hi' b.length(); // 0"
+    },
+    {
+      "id": 3,
+      "page": "Aliases",
+      "title": "aliases.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 4,
+      "page": "Comparators",
+      "title": "comparators.js",
+      "heading": "comparators.js",
+      "anchor": "",
+      "text": "This module is a collection of helpers to adapt different styles of comparators: compare(a, b) (used in Array.prototype.sort()) and less(a, b). The classic definition of compare(a, b): If a b, it returns a positive value. If a == b, it returns 0. The classic definition of less(a, b): If a a - b; const lessNumbers = (a, b) => a a.localeCompare(b); const lessStrings = (a, b) => a { if (!root) return null; const result = compare(value, root.value); if (result 0) return search1(root.right, value, compare); return root; }; const search2 = (root, value, less) => { if (!root) return null; if (less(value, root.value)) return search2(root.left, value, less); if (less(root.value, value)) return search2(root.right, value, less); return root; }; As you can see in the code above, search1 and search2 are very similar. The only difference is that search1 requires compare() and search2 requires less(), which can be called twice. Possible complexity? To wit: const compareNumbers1 = (a, b) => a - b; const compareNumbers2 = (a, b) => (a b ? 1 : 0); Clearly the first one is easier to read and likely to be faster than the second one."
+    },
+    {
+      "id": 5,
+      "page": "Comparators",
+      "title": "comparators.js",
+      "heading": "comparators.js",
+      "anchor": "comparatorsjs",
+      "text": "Legend for tables API compareFn — a compare function (see above). lessFn — a less function (see above). equalFn — an equal function. It returns a truthy value if a and b are equal and a falsy value otherwise. The following utilities are available: Function Return value Description ---------------------------- ------------ ------------------------------------------------------- compareFromLess(lessFn) compareFn Creates a compare function from a less function. lessFromCompare(compareFn) lessFn Creates a less function from a compare function. equalFromLess(lessFn) equalFn Creates an equal function from a less function. reverseCompare(compareFn) compareFn Creates a compare function that reverses its arguments. reverseLess(lessFn) lessFn Creates a less function that reverses its arguments. reverseCompare() and reverseLess() reverse the arguments: reverseCompare(compareFn)(a, b) is an equivalent to -compareFn(a, b). reverseLess(lessFn)(a, b) is not an equivalent to !lessFn(a, b). Example: const less = (a, b) => a a >= b; const reversedLess = (a, b) => a > b;"
+    },
+    {
+      "id": 6,
+      "page": "Comparators",
+      "title": "comparators.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 7,
+      "page": "Descriptors",
+      "title": "descriptors.js",
+      "heading": "descriptors.js",
+      "anchor": "",
+      "text": "JavaScript provides a number of functions that work with descriptors: Object.defineProperty() Object.defineProperties() Object.getOwnPropertyDescriptor() Object.getOwnPropertyDescriptors() This module contains a collection of helpers to simplify some common tasks with descriptors. The sister module aliases.js provides a set of helpers to alias existing properties using utilities from this module."
+    },
+    {
+      "id": 8,
+      "page": "Descriptors",
+      "title": "descriptors.js",
+      "heading": "descriptors.js",
+      "anchor": "descriptorsjs",
+      "text": "Legend for tables API descriptor — a property descriptor. getter — a function with no arguments that returns a value. setter — a function with one argument that sets a value. initDescriptor — a descriptor that is used to set default values for getters/setters. Defaults to {enumerable: false, configurable: true}, which is available as the defaultDescriptor. target — an object that will receive the descriptor. source — an object that contains the descriptor. force — if truthy, the descriptor will be added even if it already exists in the target. names — an array of names as strings or symbols, a symbol, or a string containing a comma-separated list of names. The following utilities are available: Function Return value Description --------------------------------------------------- ----------------- ------------------------------------------------------- makeGetter(getter, initDescriptor) descriptor Creates a getter descriptor. makeSetter(setter, initDescriptor) descriptor Creates a setter descriptor. makeAccessors(getter, setter, initDescriptor) descriptor Creates a getter and setter descriptor. addDescriptor(target, names, descriptor, force) target Adds a descriptor to an object. addDescriptors(target, dict, force) target Adds multiple descriptors to an object. addAccessor(target, names, getter, setter, force) target Adds an accessor (getter and setter) to an object. addGetter(target, names, getter, force) target Adds a getter to an object. addGetters(target, dict, force) target Adds multiple getters to an object. addProtoGetter(Class, names, getter, force) Class.prototype Adds a getter on a class's prototype. addProtoGetters(Class, dict, force) Class.prototype Adds multiple getters on a class's prototype. copyDescriptors(target, source, names, force) target Copies multiple descriptors from one object to another. addDescriptors() uses descriptor objects organized as a dictionary. Its keys can be symbols or strings. Strings are treated as comma-separated lists of names. addGetter() is the singular counterpart of addGetters() — it adds a single getter under one or more names (the names argument accepts the same forms as addDescriptor()). addGetters() are similar to addDescriptors(), but instead of adding descriptors, descriptors are generated from functions. Internally, descriptors are created from those functions using makeGetter() with default values. addProtoGetter() and addProtoGetters() are class-prototype-aware sugar — addProtoGetter(Foo, 'name', fn) is equivalent to addGetter(Foo.prototype, 'name', fn). Use these when targeting a class's prototype directly. copyDescriptors() copies descriptors from one object to another (it can be the same object). names can be one of the following: A string containing a comma-separated list of names. A symbol. An array of symbols or strings. An object with keys as symbols or strings denoting a name of a descriptor from the source object. An associated value is a value suitable as the names argument of addDescriptor(). defaultDescriptor is a descriptor that is used to set default values for getters/setters. It is available as an export from this module so it can be modified globally if needed."
+    },
+    {
+      "id": 9,
+      "page": "Descriptors",
+      "title": "descriptors.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {addGetters, copyDescriptors} from 'meta-toolkit/descriptors.js'; class Foo { constructor() { this.value = 0; } get triple() { return this.value 3; } } addGetters(Foo.prototype, { half() { return this.value / 2; }, double() { return this.value 2; } }); class Bar { constructor() { this.value = 0; } } copyDescriptors(Bar.prototype, Foo.prototype, 'triple, double'); class Baz { constructor() { this.value = 0; } } copyDescriptors(Baz.prototype, Foo.prototype, { double: 'x2', triple: 'x3' });"
+    },
+    {
+      "id": 10,
+      "page": "Descriptors",
+      "title": "descriptors.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 11,
+      "page": "Home",
+      "title": "meta-toolkit",
+      "heading": "meta-toolkit",
+      "anchor": "meta-toolkit",
+      "text": "[![Node.js CI][node-ci-img]][node-ci-url] [![NPM version][npm-img]][npm-url] [npm-img]: https://img.shields.io/npm/v/meta-toolkit.svg [npm-url]: https://npmjs.org/package/meta-toolkit [node-ci-img]: https://github.com/uhop/meta-toolkit/actions/workflows/tests.yml/badge.svg [node-ci-url]: https://github.com/uhop/meta-toolkit/actions/workflows/tests.yml meta-toolkit is a toolkit to help with meta programming and OOP. It is a no-dependency, no-nonsense collection of small bits my projects accumulated over the years. They deal with helping to generate classes, objects, prototypes, iterators, and more."
+    },
+    {
+      "id": 12,
+      "page": "Home",
+      "title": "meta-toolkit",
+      "heading": "Search",
+      "anchor": "search",
+      "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
+    },
+    {
+      "id": 13,
+      "page": "Home",
+      "title": "meta-toolkit",
+      "heading": "Documentation",
+      "anchor": "documentation",
+      "text": "The list of modules and their exports: Names — name-casing conversions: toCamelCase(), fromCamelCase() toPascalCase(), fromPascalCase() toSnakeCase(), fromSnakeCase(), toAllCapsSnakeCase() toKebabCase(), fromKebabCase() capitalize() Descriptors — property descriptor factories and installers: makeGetter(), makeSetter(), makeAccessors() addDescriptor(), addDescriptors() addAccessor(), addGetter(), addGetters() addProtoGetter(), addProtoGetters() copyDescriptors(), defaultDescriptor Aliases (based on Descriptors above): addAlias(), addAliases() addProtoAlias(), addProtoAliases() Iterators: augmentIterator(), normalizeIterator() mapIterator(), filterIterator() Prototypes: prototypes() getPropertyDescriptor() Path: get(), set(), remove() forceSet() Options: copyOptions() Comparators: compareFromLess(), lessFromCompare(), equalFromLess() reverseCompare(), reverseLess()"
+    },
+    {
+      "id": 14,
+      "page": "Home",
+      "title": "meta-toolkit",
+      "heading": "Reference",
+      "anchor": "reference",
+      "text": "Release notes — the changelog."
+    },
+    {
+      "id": 15,
+      "page": "Iterators",
+      "title": "iterators.js",
+      "heading": "iterators.js",
+      "anchor": "",
+      "text": "JavaScript provides a notion of iterators and helpers to deal with them: Iterators and generators Iteration protocols Iterator The Iterator is the most interesting one for us, but it is mostly an experimental feature. This module doesn't try to reimplement it, but it provides a set of helpers to simplify some common tasks with iterators. Over time when various vendors implement their own iterators, we will switch to use Iterator."
+    },
+    {
+      "id": 16,
+      "page": "Iterators",
+      "title": "iterators.js",
+      "heading": "iterators.js",
+      "anchor": "iteratorsjs",
+      "text": "Legend for tables API iterator — an iterator object. See the iterator protocol. callbackFn — a function used by Iterator.prototype.map() or the other corresponding methods. The following utilities are available: Function Return value Description -------------------------------------- ------------ ------------------------------------------------------------------------------------------------------------------------------------ augmentIterator(iterator) iterator Augment iterator with an iterable interface if it is not defined. normalizeIterator(iterator) iterator Similar to augmentIterator(), but can use Iterator.from() if it is defined. mapIterator(iterator, callbackFn) iterator Creates an iterator that calls the callback function for each element and returns the result as a value. filterIterator(iterator, callbackFn) iterator Creates an iterator that calls the callback function for each element and returns its value if the callback function returns truthy. augmentIterator() and normalizeIterator() are here to bridge the gap between the iterable protocol and the iterator protocol to connect to all JavaScript iteration mechanisms. The iterator protocol defines a set of methods that can be used to iterate over a collection of elements. The iterable protocol defines a special method Symbol.iterator that returns an iterator. for...of and other JavaScript facilities expect iterables. The way to make an iterable out of an iterator is to define Symbol.iterator on the iterator returning this. That is what augmentIterator() does. normalizeIterator() tries to use Iterator.from() if it is available and falls back to augmentIterator(). In most cases, augmentIterator() and normalizeIterator() are used by library implementors. In the future, we can rely solely on Iterator.from(), but for now normalizeIterator() can be used instead. mapIterator() and filterIterator() are helpers modelled on Iterator.prototype.map() and Iterator.prototype.filter() respectively."
+    },
+    {
+      "id": 17,
+      "page": "Iterators",
+      "title": "iterators.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {normalizeIterator, filterIterator, mapIterator} from 'meta-toolkit/iterators.js'; class Range { constructor(from, to) { this.from = from; this.to = to; } Symbol.iterator { let index = this.from; return normalizeIterator({ next: () => { if (index >= this.to) return {done: true}; return {value: index++, done: false}; } }); } static from(from, to) { return new Range(from, to); } } for (const x of Range.from(1, 5)) { console.log(x); // 1, 2, 3, 4 } const range = new Range(1, 5), odds = filterIterator(range, x => x % 2), squared = mapIterator(odds, x => x x); for (const x of squared) { console.log(x); // 1, 9 }"
+    },
+    {
+      "id": 18,
+      "page": "Iterators",
+      "title": "iterators.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 19,
+      "page": "Names",
+      "title": "names.js",
+      "heading": "names.js",
+      "anchor": "",
+      "text": "This module contains a collection of utilities used to transform names."
+    },
+    {
+      "id": 20,
+      "page": "Names",
+      "title": "names.js",
+      "heading": "names.js",
+      "anchor": "namesjs",
+      "text": "Utilities are usually prefixed with to and from. from utilities take a name in some format (defined by the utility name) and return an array of names. to utilities take an array of names and return a name in some format (defined by the utility name). Legend for tables API name — a name as a string. names — an array of name components as strings The following utilities are available: Function Return value Description --------------------------- ------------ --------------------------------------------------------------------- toCamelCase(names) name Converts an array of names to camelCase. fromCamelCase(name) names Converts a camelCase name to an array of names. toPascalCase(names) name Converts an array of names to PascalCase. fromPascalCase(name) names Converts a PascalCase name to an array of names. toAllCapsSnakeCase(names) name Converts an array of names to SNAKECASE. toSnakeCase(names) name Converts an array of names to snakecase. fromSnakeCase(name) names Converts a snakecase name to an array of names. toKebabCase(names) name Converts an array of names to kebab-case. fromKebabCase(name) names Converts a kebab-case name to an array of names. capitalize(name) name Capitalizes a name: uppercases the first letter, lowercases the rest."
+    },
+    {
+      "id": 21,
+      "page": "Names",
+      "title": "names.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {toPascalCase, fromSnakeCase} from 'meta-toolkit/names.js'; const defaultColors = {RED: 0xff0000, DARKRED: 0x800000, LIGHTRED: 0xff8080}; class Color { constructor(hex = 0) { this.hex = hex; } } for (const [name, value] of Object.entries(defaultColors)) { Color.prototype['set' + toPascalCase(fromSnakeCase(name))] = function () { this.hex = value; return this; }; } const color = new Color().setDarkRed();"
+    },
+    {
+      "id": 22,
+      "page": "Names",
+      "title": "names.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by names. There is no default export."
+    },
+    {
+      "id": 23,
+      "page": "Options",
+      "title": "options.js",
+      "heading": "options.js",
+      "anchor": "",
+      "text": "This module provides utilities that simplify working with options."
+    },
+    {
+      "id": 24,
+      "page": "Options",
+      "title": "options.js",
+      "heading": "options.js",
+      "anchor": "optionsjs",
+      "text": "The following utilities are available: Function Return value Description ------------------------------------------- ------------ ---------------------------------------- copyOptions(target, defaults, ...sources) target Copy options according to some defaults. copyOptions() has the following arguments: target — an object to copy options to. defaults — an object with default options. sources — an array of options to copy to target. defaults is an object that defines named options with default values. If a value is not undefined, it is copied to target. sources is an array of objects that contain options to copy to target. Only options defined in defaults are copied, the rest are ignored. copyOptions() copies non-undefined values from the defaults, then copies values from the sources from left to right sequentially. Only top-level keys are used. The copied options can override the defaults and the other sources. No attempt to merge options is made."
+    },
+    {
+      "id": 25,
+      "page": "Options",
+      "title": "options.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "The utility can support the following style: import {copyOptions} from 'meta-toolkit/options.js'; const defaults = { foo: 'bar', bar: {a: 1}, baz: undefined // expected, but no default value }; class Foo { constructor(options) { copyOptions(this, defaults, options); } baz() { return 42; } quux() { return this.foo; } } const a = new Foo(); console.log(a.foo, a.bar, a.baz()); // bar, {a: 1}, 42 const b = new Foo({bar: {b: 2}}); console.log(b.foo, b.bar, b.baz()); // bar, {b: 2}, 42 const c = new Foo({baz: () => 33}); console.log(c.foo, c.bar, c.baz()); // bar, {a: 1}, 33 const d = new Foo(c); // copy options from c console.log(d.foo, d.bar, d.baz()); // bar, {a: 1}, 33 const e = new Foo({abc: 'quux'}); // unknown options are ignored console.log(e.foo, e.bar, e.baz()); // bar, {a: 1}, 42 const f = new Foo(e.foo === 'abc' && {foo: 'xyz'}); // non-objects are ignored console.log(f.foo, f.bar, f.baz()); // bar, {a: 1}, 42"
+    },
+    {
+      "id": 26,
+      "page": "Options",
+      "title": "options.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 27,
+      "page": "Path",
+      "title": "path.js",
+      "heading": "path.js",
+      "anchor": "",
+      "text": "This module contains simple utilities to work with embedded objects using paths."
+    },
+    {
+      "id": 28,
+      "page": "Path",
+      "title": "path.js",
+      "heading": "path.js",
+      "anchor": "pathjs",
+      "text": "Legend for tables API object — an object to work with. path — a path to a nested object. It can be one of the following: - string — a path to a nested object separated by delimiter. - array — an array of names as strings, symbols, or integers. delimiter — a string that separates names in path. Defaults to '.'. - It can be set to any value accepted by String.prototype.split(): a string, a regular expression, or a special object with a [Symbol.split] method. defaultValue — a default value to return if path is not found. Defaults to undefined. - It can be set to any value. Usually it represents some default value, but it can represent a special \"missing\" or \"incorrect\" value. For example, it can be set to a unique Symbol() so the returned value can be checked in the case of failure. Objects indexed by path can be any type of non-null objects, including arrays, and functions. Other values do not support indexing. The following utilities are available: Function Return value Description ----------------------------------------------------- ------------ ------------------------------------------------------------------------------------- get(object, path, {delimiter, defaultValue}) value Get value from a nested object by path. set(object, path, value, {delimiter, defaultValue}) value Set value in a nested object by path. forceSet(object, path, value, {delimiter}) value Set value in a nested object by path creating/replacing missing or incorrect objects. remove(object, path, {delimiter, defaultValue}) value Remove value from a nested object by path and return the removed value. In case of failure to reach a value, defaultValue is returned. Otherwise, get() returns the requested value, set() returns the previous value at the path, and remove() returns the removed value. forceSet() is similar to set() but it creates missing or incorrect objects. If the root object is not suitable to create sub-objects, forceSet() throws an error. It will throw in the case of an empty path. It returns the previous value at the path. When replacing objects, forceSet() will overwrite existing properties. It uses {} as missing objects."
+    },
+    {
+      "id": 29,
+      "page": "Path",
+      "title": "path.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "get() and set(): import {get, set} from 'meta-toolkit/path.js'; const object = {a: {b: {c: 1}}}; get(object, 'a.b.c'); // 1 get(object, 'a.b'); // {c: 1} get(object, 'a.d'); // undefined get(object, 'a.d', {delimiter: '.', defaultValue: NaN}); // NaN get(object, 'a/b/c', {delimiter: '/'}); // 1 get(object, ['a', 'b', 'c']); // 1 set(object, 'a.b.c', 2); set(object, 'a.b.d', 3); const key = Symbol(); object[key] = {}; set(object, [key, 'x'], 4); const array = [1, 2, 3]; set(array, '1', {a: 1}); // array = [1, {a: 1}, 3] get(array, '1.a'); // 1 forceSet() and remove(): import {forceSet, remove} from 'meta-toolkit/path.js'; const object = {}; forceSet(object, 'a.b.c', 1); // object = {a: {b: {c: 1}}} forceSet(object, 'a.b.d', 2); // object = {a: {b: {c: 1, d: 2}}} forceSet(object, 'b', 3); // object = {a: {b: {c: 1, d: 2}}, b: 3} forceSet(object, 'b.c', 4); // object = {a: {b: {c: 1, d: 2}}, b: {c: 4}} remove(object, 'a.b'); // object = {a: {}, b: {c: 4}} remove(object, 'b.c'); // object = {a: {}, b: {}} remove(object, 'a'); // object = {b: {}}"
+    },
+    {
+      "id": 30,
+      "page": "Path",
+      "title": "path.js",
+      "heading": "Path safety",
+      "anchor": "path-safety",
+      "text": "get(), set(), forceSet(), and remove() walk user-supplied keys without sanitizing magic property names (proto, constructor, prototype). If your application passes externally-sourced paths (e.g., from HTTP requests, configuration files, or other untrusted input) directly to these functions, validate them at the application boundary first — the library does not. The trust boundary is the caller; library users are responsible for input sanitization."
+    },
+    {
+      "id": 31,
+      "page": "Path",
+      "title": "path.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 32,
+      "page": "Prototypes",
+      "title": "prototypes.js",
+      "heading": "prototypes.js",
+      "anchor": "",
+      "text": "JavaScript uses a prototypal inheritance model to support OOP. Surprisingly, the set of tools to work with prototypes is relatively small: Object.getPrototypeOf() Object.setPrototypeOf() This module contains a set of utilities to work with prototypes."
+    },
+    {
+      "id": 33,
+      "page": "Prototypes",
+      "title": "prototypes.js",
+      "heading": "prototypes.js",
+      "anchor": "prototypesjs",
+      "text": "The following utilities are available: Function Return value Description ------------------------------------- ------------ -------------------------------------------- prototypes(object, skipSelf) generator Iterate over prototypes. getPropertyDescriptor(object, name) descriptor Get property descriptor from all prototypes. prototypes() is a generator that yields all prototypes of an object. It starts with the object itself, and stops when it reaches the default prototype or null. The object is skipped if skipSelf is truthy. getPropertyDescriptor() is similar to Object.getOwnPropertyDescriptor(), but returns the descriptor of the effective property in all prototypes."
+    },
+    {
+      "id": 34,
+      "page": "Prototypes",
+      "title": "prototypes.js",
+      "heading": "Examples",
+      "anchor": "examples",
+      "text": "import {prototypes, getPropertyDescriptor} from 'meta-toolkit/prototypes.js'; class Foo { foo() { return 'foo'; } } class Bar extends Foo { bar() { return 'bar'; } } const x = new Bar(); for (const proto of prototypes(x)) { // x // Bar // Foo console.log(proto.constructor?.name); // Bar, Bar, Foo } Object.getOwnPropertyDescriptor(x, 'foo'); // undefined getPropertyDescriptor(x, 'foo'); // real descriptor Object.getOwnPropertyDescriptor(x, 'bar'); // undefined getPropertyDescriptor(x, 'bar'); // real descriptor"
+    },
+    {
+      "id": 35,
+      "page": "Prototypes",
+      "title": "prototypes.js",
+      "heading": "Exports",
+      "anchor": "exports",
+      "text": "All functions are exported by their names. There is no default export."
+    },
+    {
+      "id": 36,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Release notes",
+      "anchor": "release-notes",
+      "text": "Release notes"
+    },
+    {
+      "id": 37,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "1.2.0 — 2026-05-05",
+      "anchor": "120--2026-05-05",
+      "text": "Class-prototype-aware sugar. Added addProtoAlias / addProtoAliases to aliases.js and addProtoGetter / addProtoGetters to descriptors.js. These delegate to their non-proto counterparts with Class.prototype as the target so call sites read Foo instead of Foo.prototype for the prototype-augmentation use case. Plus a singular addGetter (the missing companion to addGetters) for adding a single getter under one or more names. All five additions are pure sugar — existing addAlias(Foo.prototype, ...) / addGetters(Foo.prototype, ...) callers are unaffected. Trust-boundary clarification for path.js. get / set / forceSet / remove walk user-supplied keys without sanitizing magic property names (proto, constructor, prototype). Callers passing externally-sourced paths must validate them at the application boundary — the library does not. Documented in Path, AGENTS.md, and the README. No code change in this release; an earlier session of this work briefly added defensive guards in the path walkers, but they silently narrowed the API (e.g., set(obj, 'constructor.name', 'Foo') would have started returning defaultValue) and were reverted in favor of the documentation approach. js-check adopted under the low-volume escape hatch precedent (see dual-tsconfig-js-check — cross-project pattern). Initial scan: 10 errors / 0 real bugs / 5 conceptual fixes — Boolean ^ Boolean → === in comparators.js; conditional-spread descriptor construction in descriptors.js; globalThis.Iterator.from in iterators.js; explicit defaultValue = undefined in path.js destructures; explicit return undefined in prototypes.js. CI now runs npm run js-check --if-present after ts-check. tsconfig.check.json uses \"types\": [] since meta-toolkit has no Node-specific code (first project in the adoption track with this slot empty). Internal cleanup. JSDoc removed from all 8 src/.js files (288 lines) — the .d.ts sidecars are the public type contract; JSDoc on .js was redundant and drift-prone. Workflow housekeeping aligned with sister projects: top-level permissions: contents: read in tests.yml, GitHub Actions bumped to actions/checkout@v6 and actions/setup-node@v6, PR branch filter [master] → [main], codeql.yml removed in favor of GitHub's default scanning, and dependabot.yml groups npm + github-actions ecosystems with versioning-strategy: 'increase-if-necessary' for npm. Internal dereferable constant in path.js renamed to canHaveProps (no public-API impact). Dependency refresh. prettier ^3.8.1 → ^3.8.3, tape-six ^1.7.12 → ^1.9.0, tape-six-proc ^1.2.7 → ^1.2.9, typescript ^5.9.3 → ^6.0.3. All gates green under TypeScript 6. CodeQL alerts. Two open js/prototype-pollution-utility alerts on path.js will re-fire on the next scan; they should be dismissed in the GitHub UI as \"won't fix → out of scope\" with a link to the Path § Path safety note. The earlier js/polynomial-redos alerts were also out-of-scope (input is library-author-curated property name strings, not external data) but the regex was refactored to split(',').map(s => s.trim()) as a readability improvement."
+    },
+    {
+      "id": 38,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Earlier releases",
+      "anchor": "earlier-releases",
+      "text": "1.1.9 Updated dev dependencies. 1.1.8 Added TS typing tests, CJS test. Fixed .d.ts typings for strict mode. Improved docs and workflows. Updated dev dependencies. 1.1.7 Added JSDoc to all source files. Fixed addGetters() bug with symbol keys. Improved docs. Added AI-friendly project files. 1.1.6 Updated dev dependencies. 1.1.5 Updated dev dependencies. 1.1.4 Updated dev dependencies. 1.1.3 Technical release: added types to package.json. 1.1.2 Added TS types. 1.1.1 Updated deps. 1.1.0 Added comparator utilities. 1.0.0 Initial release."
+    }
+  ]
+}
