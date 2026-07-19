@@ -1,5 +1,45 @@
 # Release notes
 
+## 1.3.0 — 2026-07-18
+
+**Completed the descriptor helper family.** [descriptors.js](./Descriptors) now covers the full
+grid: `addSetter` / `addSetters` (the setter counterparts of the getter installers),
+`addAccessors` (a dictionary form taking `{get, set}` pairs), and class-prototype-aware sugar for
+_every_ installer — `addProtoDescriptor` / `addProtoDescriptors` / `addProtoAccessor` /
+`addProtoAccessors` / `addProtoSetter` / `addProtoSetters` joining the existing getter pair.
+All pure sugar delegating to the base installers; internally the dictionary installers were
+unified through one shared helper.
+
+**Iterator overhaul (behavior change).** `mapIterator()` / `filterIterator()` in
+[iterators.js](./Iterators) previously returned three different shapes depending on input
+(an eager `Array` for arrays, a re-iterable wrapper for plain iterables, a single-use native
+helper otherwise). They now accept an iterable or a bare iterator and always return a **lazy,
+single-use** iterable iterator that forwards `return()` to the source — breaking out of a
+`for...of` closes the source iterator and runs generator cleanup (`finally` blocks), matching
+native helper semantics. `augmentIterator()` no longer crashes on null-prototype iterators
+(`Object.hasOwn`). On modern runtimes the helpers delegate to native
+`Iterator.prototype.map()` / `.filter()`; `normalizeIterator()` is the documented gateway to
+the rest of the native helper family (`take` / `drop` / `flatMap` / …), which this module
+deliberately does not wrap.
+
+**New helpers across the board.** `has()` in [path.js](./Path) checks that every path segment
+exists, distinguishing a missing path from a stored `undefined`. `equalFromCompare()` in
+[comparators.js](./Comparators) completes the adaptation triangle; all comparator adapters now
+carry generic typings that propagate the element type. `fromWords` / `toWords` / `toTitleCase`
+in [names.js](./Names) add whitespace-separated words to the interchange family.
+
+**Documentation.** `prototypes()` / `getPropertyDescriptor()` now document that the walk
+excludes `Object.prototype` (properties like `toString` are deliberately not found).
+`copyOptions()` documents its presence-based source semantics (an explicit `undefined` in a
+source overrides the default — a deliberate unset). `fromCamelCase` / `fromPascalCase` document
+acronym splitting. The README module bullets caught up with the 1.2.0 additions. Typing
+cleanups: path options split so `forceSet` / `has` no longer advertise an unused
+`defaultValue`; new `SetterDict` / `AccessorPair` / `AccessorDict` interfaces.
+
+**Dependency refresh.** prettier `^3.8.3` → `^3.9.5`, tape-six `^1.9.0` → `^1.15.0`,
+tape-six-proc `^1.2.9` → `^1.3.1`, typescript `^6.0.3` → `^7.0.2`. All gates green under
+TypeScript 7 across Node, Bun, and Deno.
+
 ## 1.2.0 — 2026-05-05
 
 **Class-prototype-aware sugar.** Added `addProtoAlias` / `addProtoAliases` to
